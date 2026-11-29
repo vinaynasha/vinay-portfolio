@@ -9,7 +9,11 @@ test('responsive layouts have no overflow and preserve navigation',async({page})
   }
 });
 test('project filtering, accessible dialog, and theme persistence',async({page})=>{
-  await page.goto('/');await expect(page.locator('.project-card')).toHaveCount(6);
+  await page.goto('/');await expect(page.locator('.project-card')).toHaveCount(7);
+  await expect(page.locator('.project-title h3')).toHaveText(['vSnapU','Balaji Forex','UltraClean','AA Valuation','Ramdarber.com','Reema D Divines Destiny','Content Brain']);
+  await page.getByRole('button',{name:'View AA Valuation project details'}).click();
+  await expect(page.getByRole('dialog')).toContainText('mobile field inspections');
+  await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'AI & Automation',exact:true}).click();await expect(page.locator('.project-card')).toHaveCount(2);
   await page.getByRole('button',{name:'View Content Brain project details'}).click();
   const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();await expect(dialog.getByRole('heading',{name:'The business challenge'})).toBeVisible();

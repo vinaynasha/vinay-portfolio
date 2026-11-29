@@ -3,6 +3,9 @@ import { Component, input } from '@angular/core';
 <div class="project-art" [class]="'project-art art-' + id()" aria-hidden="true">
   @if (logo()) { <img class="project-brand-logo" [src]="logo()" alt="" width="64" height="64" loading="lazy"> }
   @switch (id()) {
+    @case ('aa-valuation') {
+      <div class="valuation-grid"></div><div class="valuation-property"><i class="bi bi-buildings"></i><span>FIELD INSPECTION</span></div><div class="valuation-report"><span class="valuation-report-label">AA VALUATION</span><b>Every detail.<br>One clear report.</b><span><i class="bi bi-check2"></i> Site &amp; construction</span><span><i class="bi bi-check2"></i> Photos &amp; location</span><span><i class="bi bi-check2"></i> Review &amp; export</span></div>
+    }
     @case ('balaji-forex') {
       <div class="forex-orbit"></div><span class="forex-currency forex-rupee">₹</span><span class="forex-currency forex-dollar">$</span><span class="forex-currency forex-euro">€</span><div class="forex-title">Balaji Forex<span>CURRENCY. STOCK. OPERATIONS.</span></div>
     }
