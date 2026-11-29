@@ -11,10 +11,10 @@ public static class Database {
         if(string.IsNullOrWhiteSpace(value))throw new InvalidOperationException("Set DATABASE_URL or ConnectionStrings__Portfolio.");
         if(value.StartsWith("postgres://") || value.StartsWith("postgresql://")){
             var uri=new Uri(value);var auth=uri.UserInfo.Split(':',2);
-            var cs=new NpgsqlConnectionStringBuilder{Host=uri.Host,Port=uri.IsDefaultPort?5432:uri.Port,Database=uri.AbsolutePath.TrimStart('/'),Username=Uri.UnescapeDataString(auth[0]),Password=auth.Length>1?Uri.UnescapeDataString(auth[1]):"",SslMode=uri.Host is "localhost" or "127.0.0.1" or "db"?SslMode.Disable:SslMode.Require,MaxPoolSize=5,Timeout=15,CommandTimeout=15};
+            var cs=new NpgsqlConnectionStringBuilder{Host=uri.Host,Port=uri.IsDefaultPort?5432:uri.Port,Database=uri.AbsolutePath.TrimStart('/'),Username=Uri.UnescapeDataString(auth[0]),Password=auth.Length>1?Uri.UnescapeDataString(auth[1]):"",SslMode=uri.Host is "localhost" or "127.0.0.1" or "db"?SslMode.Disable:SslMode.Require,GssEncryptionMode=GssEncryptionMode.Disable,MaxPoolSize=5,Timeout=15,CommandTimeout=15};
             return cs.ConnectionString;
         }
-        return new NpgsqlConnectionStringBuilder(value){MaxPoolSize=5,Timeout=15,CommandTimeout=15}.ConnectionString;
+        return new NpgsqlConnectionStringBuilder(value){GssEncryptionMode=GssEncryptionMode.Disable,MaxPoolSize=5,Timeout=15,CommandTimeout=15}.ConnectionString;
     }
     public static async Task Migrate(NpgsqlDataSource data,CancellationToken ct=default){
         await using var conn=await data.OpenConnectionAsync(ct);await using var tx=await conn.BeginTransactionAsync(ct);

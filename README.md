@@ -2,6 +2,12 @@
 
 Angular 21, Bootstrap 5, ASP.NET Core 10 and PostgreSQL. Dark-first responsive portfolio with a light theme, filterable projects, keyboard-accessible project dialogs, editable content and a working enquiry form.
 
+Public demo: https://vinay-v-naashaa-portfolio.onrender.com/
+
+Source repository: https://github.com/vinaynasha/vinay-portfolio
+
+The demo uses free Render resources. Its PostgreSQL database expires on **29 December 2026**. Upgrade or replace the database before that date to keep the enquiry form and application operating. No paid resources were provisioned.
+
 The final deployment architecture follows the requested single Docker deployment: Angular builds into static assets served by the ASP.NET Core application. PostgreSQL runs separately so submissions survive application restarts and deploys. There is no SQLite or in-memory fallback and no public endpoint for reading enquiries.
 
 ## Local development
@@ -46,7 +52,7 @@ npm run test:e2e
 
 With the Development API running, run `python3 tests/api_smoke.py` from the repository root. It checks a real database-backed submission, idempotent retry, token replay rejection, consent, email validation, honeypot rejection, invalid signatures, origin restrictions and private route protection. These tests create clearly named test enquiries using the reserved `example.invalid` domain. Run them only against development or staging.
 
-Browser tests cover 360, 390, 768, 1024 and 1440px layouts, mobile navigation, project filtering, Escape-to-close dialogs, service selection, theme persistence, form submission, and automated WCAG AA checks in both themes. They use installed Google Chrome locally. CI installs Chromium; see the Playwright configuration for the CI browser selection.
+Browser tests cover 360, 390, 768, 1024 and 1440px layouts, mobile navigation, project filtering, Escape-to-close dialogs, service selection, theme persistence, form submission, automated WCAG AA checks in both themes, and production stylesheet loading under the API Content Security Policy. They use installed Google Chrome locally. CI installs Chromium; see the Playwright configuration for the CI browser selection. The production stylesheet check requires the built assets to be served by the API; CI copies them to `backend/wwwroot` before starting the API. For native local testing, set `ASPNETCORE_WEBROOT` to the absolute `frontend/dist/portfolio/browser` directory before starting the API.
 
 ## Portfolio updates
 

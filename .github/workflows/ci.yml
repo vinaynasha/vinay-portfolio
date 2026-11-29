@@ -36,6 +36,7 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
+      - run: mkdir -p backend/wwwroot && cp -R frontend/dist/portfolio/browser/. backend/wwwroot/
       - run: dotnet build backend/Portfolio.Api.csproj -c Release
       - run: dotnet run --no-build -c Release --project backend/Portfolio.Api.csproj > /tmp/portfolio-api.log 2>&1 &
       - run: python3 tests/api_smoke.py

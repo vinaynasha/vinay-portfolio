@@ -35,5 +35,11 @@ assert call('/api/enquiries',{**payload,'website':'spam.invalid'})[0]==400,'Hone
 assert call('/api/enquiries',{**payload,'token':'tampered'})[0]==400,'Invalid signature was accepted'
 assert call('/api/enquiries',payload,origin='https://untrusted.invalid')[0]==403,'Untrusted origin was accepted'
 assert call('/api/private-enquiries')[0]==404,'Private read route was exposed'
+with urllib.request.urlopen(urllib.request.Request(BASE+'/api/health',method='HEAD')) as head:
+    assert head.status==200 and 'application/json' in head.headers['Content-Type'],'HEAD health route fell through to the SPA'
+try:
+    urllib.request.urlopen(urllib.request.Request(BASE+'/api/private-enquiries',method='HEAD'))
+    raise AssertionError('Unknown API HEAD route fell through to the SPA')
+except urllib.error.HTTPError as head_error: assert head_error.code==404
 print('PASS: database-backed save, idempotency, replay protection, consent, email, honeypot, signed challenge, origin and route protection.')
 print('Local test reference:',reference)

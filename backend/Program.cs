@@ -14,7 +14,7 @@ builder.WebHost.ConfigureKestrel(o=>o.Limits.MaxRequestBodySize=16384);
 builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(_=>NpgsqlDataSource.Create(Database.ConnectionString(builder.Configuration)));
 builder.Services.AddSingleton<ContactChallenge>();
-var origins=(builder.Configuration["AllowedOrigins"]??"http://127.0.0.1:4200,http://localhost:4200").Split(',',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries);
+var origins=(builder.Configuration["AllowedOrigins"]??(builder.Environment.IsDevelopment()?"http://127.0.0.1:4200,http://localhost:4200":"")).Split(',',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries);
 builder.Services.AddCors(o=>o.AddDefaultPolicy(p=>p.WithOrigins(origins).WithMethods("GET","POST").WithHeaders("Content-Type")));
 builder.Services.AddRateLimiter(o=>{
     o.RejectionStatusCode=429;
@@ -41,7 +41,7 @@ var contentPath=Path.Combine(app.Environment.ContentRootPath,"content","portfoli
 if(!File.Exists(contentPath))contentPath=Path.Combine(AppContext.BaseDirectory,"content","portfolio.json");
 using var content=JsonDocument.Parse(File.ReadAllText(contentPath));
 var services=content.RootElement.GetProperty("services").EnumerateArray().Select(s=>s.GetString()!).ToHashSet(StringComparer.Ordinal);services.Add("Not sure yet");
-app.MapGet("/api/health",async(NpgsqlDataSource db,CancellationToken ct)=>{
+app.MapMethods("/api/health",["GET","HEAD"],async(NpgsqlDataSource db,CancellationToken ct)=>{
     try{await using var cmd=db.CreateCommand("SELECT 1");await cmd.ExecuteScalarAsync(ct);return Results.Ok(new{status="healthy"});}
     catch(NpgsqlException){return Results.Json(new{status="unavailable"},statusCode:503);}
 });
@@ -61,7 +61,7 @@ app.MapPost("/api/enquiries",async(EnquiryRequest raw,HttpContext ctx,NpgsqlData
     try{var reference=await Database.Save(db,request,nonce,ct);return Results.Ok(new{reference});}
     catch(InvalidOperationException){return Results.BadRequest(new{message="Please refresh form verification."});}
 }).RequireRateLimiting("contact");
-app.MapMethods("/api/{**path}",["GET","POST","PUT","DELETE","PATCH"],()=>Results.NotFound());
+app.MapMethods("/api/{**path}",["GET","HEAD","POST","PUT","DELETE","PATCH","OPTIONS"],()=>Results.NotFound());
 var publicOrigin=(builder.Configuration["PublicOrigin"]??builder.Configuration["RENDER_EXTERNAL_URL"]??"").TrimEnd('/');
 if(publicOrigin.Length>0 && (!Uri.TryCreate(publicOrigin,UriKind.Absolute,out var publicUri) || publicUri.Scheme!="https" || publicUri.AbsolutePath!="/"))throw new InvalidOperationException("PublicOrigin must be an HTTPS origin.");
 string IndexHtml(){

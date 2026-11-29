@@ -25,3 +25,12 @@ test('service choice, form validation, and real enquiry submission',async({page}
   await expect(page.getByText('ENQUIRY RECEIVED')).toBeVisible({timeout:20000});
 });
 test('dark theme meets accessibility checks',async({page})=>{await page.goto('/');await expect(page.locator('html')).toHaveAttribute('data-theme','dark');const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(result.violations).toEqual([]);});
+test('production stylesheet loads under the API content security policy',async({page})=>{
+  const errors:string[]=[];page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+  const response=await page.goto('http://127.0.0.1:5080/');
+  expect(response?.headers()['content-security-policy']).toContain("script-src 'self'");
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  await expect(page.locator('.hero-grid')).toHaveCSS('display','grid');
+  await expect(page.locator('link[rel="stylesheet"]')).not.toHaveAttribute('media','print');
+  expect(errors.filter(error=>/Content Security Policy|Refused to execute|Refused to load/i.test(error))).toEqual([]);
+});
