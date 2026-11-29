@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.user
+*.log
+test-results/
+playwright-report/
+.local/

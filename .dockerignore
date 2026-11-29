@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.angular
+**/bin
+**/obj
+.git
+.env*
+.local
+**/test-results
+**/playwright-report
