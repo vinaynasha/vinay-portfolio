@@ -2,13 +2,15 @@
 
 Angular 21, Bootstrap 5, ASP.NET Core 10 and PostgreSQL. Dark-first responsive portfolio with a light theme, filterable projects, keyboard-accessible project dialogs, editable content and a working enquiry form.
 
-Public demo: https://vinay-v-naashaa-portfolio.onrender.com/
+Public submission URL (ChatGPT Sites): https://vinay-v-naashaa-portfolio.urbanbrioche16.chatgpt.site/
+
+API and Docker hosting: https://vinay-v-naashaa-portfolio.onrender.com/
 
 Source repository: https://github.com/vinaynasha/vinay-portfolio
 
 The demo uses free Render resources. Its PostgreSQL database expires on **29 December 2026**. Upgrade or replace the database before that date to keep the enquiry form and application operating. No paid resources were provisioned.
 
-The final deployment architecture follows the requested single Docker deployment: Angular builds into static assets served by the ASP.NET Core application. PostgreSQL runs separately so submissions survive application restarts and deploys. There is no SQLite or in-memory fallback and no public endpoint for reading enquiries.
+The public submission is hosted on ChatGPT Sites using the Angular static build. Its enquiry form calls the ASP.NET Core API hosted on Render. The Render Docker image also includes the Angular frontend as a backup deployment. PostgreSQL runs separately so submissions survive application restarts and deploys. There is no SQLite or in-memory fallback and no public endpoint for reading enquiries.
 
 ## Local development
 
@@ -68,6 +70,10 @@ Contact entries with `null` values are hidden. Set only verified URLs:
 Add a portrait to `frontend/public/assets/`, then set `portrait` to its `/assets/...` path. The placeholder is intentionally labelled. Use a square, compressed WebP/AVIF/JPEG. Never publish someone else's portrait as Vinay's.
 
 Project visuals are custom illustrative concepts, not screenshots. Project tags describe solution areas; project-specific technologies, internal URLs, private repositories, statistics and client data are not inferred or disclosed. No testimonials, qualifications or experience counts have been invented.
+
+## ChatGPT Sites submission
+
+The Sites version keeps the same Angular interface and points its public `API_URL` to the Render API. Build with `API_URL=https://vinay-v-naashaa-portfolio.onrender.com` and `SITE_URL=https://vinay-v-naashaa-portfolio.urbanbrioche16.chatgpt.site` in the frontend build environment. Set the API’s `AllowedOrigins` to that exact Sites origin. These are public URLs, not credentials. The Sites source checkout includes a root build script that copies the Angular build into `dist/` for publication. Future content changes must be rebuilt and republished to Sites.
 
 ## Render deployment
 
