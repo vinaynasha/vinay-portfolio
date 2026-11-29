@@ -75,5 +75,11 @@ app.UseStaticFiles();
 app.MapGet("/",()=>Results.Content(IndexHtml(),"text/html"));
 app.MapFallback(()=>Results.Content(IndexHtml(),"text/html"));
 var database=app.Services.GetRequiredService<NpgsqlDataSource>();
-await Database.Migrate(database);
+for(var attempt=0;;attempt++){
+    try{await Database.Migrate(database);break;}
+    catch(NpgsqlException error) when(error.IsTransient && attempt<4){
+        app.Logger.LogWarning("Database is not ready; retrying startup migration.");
+        await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2,attempt+1)));
+    }
+}
 await app.RunAsync();
