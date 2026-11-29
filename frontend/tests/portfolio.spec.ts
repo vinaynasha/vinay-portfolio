@@ -9,7 +9,7 @@ test('responsive layouts have no overflow and preserve navigation',async({page})
   }
 });
 test('project filtering, accessible dialog, and theme persistence',async({page})=>{
-  await page.goto('/');await expect(page.locator('.project-card')).toHaveCount(5);
+  await page.goto('/');await expect(page.locator('.project-card')).toHaveCount(6);
   await page.getByRole('button',{name:'AI & Automation',exact:true}).click();await expect(page.locator('.project-card')).toHaveCount(2);
   await page.getByRole('button',{name:'View Content Brain project details'}).click();
   const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();await expect(dialog.getByRole('heading',{name:'The business challenge'})).toBeVisible();

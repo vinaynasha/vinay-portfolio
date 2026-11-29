@@ -1,7 +1,11 @@
 import { Component, input } from '@angular/core';
 @Component({selector:'app-project-visual',standalone:true,template:`
 <div class="project-art" [class]="'project-art art-' + id()" aria-hidden="true">
+  @if (logo()) { <img class="project-brand-logo" [src]="logo()" alt="" width="64" height="64" loading="lazy"> }
   @switch (id()) {
+    @case ('balaji-forex') {
+      <div class="forex-orbit"></div><span class="forex-currency forex-rupee">₹</span><span class="forex-currency forex-dollar">$</span><span class="forex-currency forex-euro">€</span><div class="forex-title">Balaji Forex<span>CURRENCY. STOCK. OPERATIONS.</span></div>
+    }
     @case ('vsnapu') {
       <div class="ops-window"><div class="window-bar"><span class="mini-brand">vS<span>napU</span></span><span class="window-label">WORKSPACE</span><span class="window-dots">•••</span></div><div class="ops-layout"><div class="ops-sidebar"><i class="bi bi-grid"></i><i class="bi bi-folder2"></i><i class="bi bi-people"></i><i class="bi bi-bar-chart"></i></div><div class="ops-content"><div class="mini-heading">A bigger picture.<span>Every detail connected.</span></div><div class="kanban"><div><span>PROJECTS</span><b></b><b></b></div><div><span>IN PROGRESS</span><b></b><b></b></div><div><span>DELIVERY</span><b></b></div></div></div></div></div>
     }
@@ -17,4 +21,4 @@ import { Component, input } from '@angular/core';
   }
   <span class="concept-label">ILLUSTRATIVE CONCEPT</span>
 </div>`})
-export class ProjectVisualComponent { id=input.required<string>(); }
+export class ProjectVisualComponent { id=input.required<string>(); logo=input<string>(); }
